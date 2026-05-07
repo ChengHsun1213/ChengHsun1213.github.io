@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Norman Wang — EE Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green:   #76b900;
+      --green-d: #5a8c00;
+      --green-g: #a3d400;
+      --bg-dark: #0a0a0a;
+      --bg-card: #111111;
+      --bg-mid:  #161616;
+      --border:  rgba(255,255,255,0.08);
+      --text-1:  #ffffff;
+      --text-2:  #a1a1aa;
+      --text-3:  #52525b;
+      --radius:  16px;
+      --transition: 0.35s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-1);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px;
+      height: 64px;
+      background: rgba(10,10,10,0.72);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-size: 1rem; font-weight: 700; letter-spacing: -0.02em;
+      color: var(--text-1); text-decoration: none;
+    }
+    .nav-logo span { color: var(--green); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 500; color: var(--text-2);
+      text-decoration: none; letter-spacing: 0.01em;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--text-1); }
+
+    /* ── HERO ────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* green radial glow */
+    #hero::before {
+      content: '';
+      position: absolute;
+      width: 800px; height: 800px;
+      background: radial-gradient(ellipse at center, rgba(118,185,0,0.15) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -55%);
+      pointer-events: none;
+    }
+    /* subtle grid */
+    #hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 100%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(118,185,0,0.12);
+      border: 1px solid rgba(118,185,0,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--green);
+      margin-bottom: 28px;
+      position: relative; z-index: 1;
+    }
+    .hero-tag::before {
+      content: ''; width: 6px; height: 6px;
+      background: var(--green); border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+    h1 {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      position: relative; z-index: 1;
+      margin-bottom: 8px;
+    }
+    .name-sub {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-weight: 400;
+      color: var(--text-2);
+      letter-spacing: -0.01em;
+      position: relative; z-index: 1;
+      margin-bottom: 28px;
+    }
+    .hero-desc {
+      max-width: 600px;
+      font-size: 1.05rem; color: var(--text-2);
+      line-height: 1.75;
+      position: relative; z-index: 1;
+      margin-bottom: 44px;
+    }
+    .hero-cta {
+      display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+      position: relative; z-index: 1;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green);
+      color: #000; font-weight: 700; font-size: 0.9rem;
+      padding: 14px 28px; border-radius: 100px;
+      text-decoration: none; letter-spacing: 0.01em;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 0 32px rgba(118,185,0,0.35);
+    }
+    .btn-primary:hover {
+      background: var(--green-g);
+      transform: translateY(-2px);
+      box-shadow: 0 0 48px rgba(118,185,0,0.5);
+    }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-1); font-weight: 500; font-size: 0.9rem;
+      padding: 14px 28px; border-radius: 100px;
+      text-decoration: none; letter-spacing: 0.01em;
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.05);
+      transform: translateY(-2px);
+    }
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: var(--text-3); font-size: 0.75rem; letter-spacing: 0.1em;
+      text-transform: uppercase; z-index: 1;
+      animation: fadeInUp 1s ease 1.2s both;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--text-3));
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%,100% { opacity: 0.3; } 50% { opacity: 1; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+      to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    /* ── SECTION SHARED ──────────────────────────────── */
+    section { padding: 100px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--green);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      line-height: 1.1; margin-bottom: 48px;
+      color: var(--text-1);
+    }
+    .section-title span { color: var(--text-2); }
+    .divider {
+      width: 100%; height: 1px;
+      background: var(--border);
+      margin: 0;
+    }
+
+    /* ── ABOUT ───────────────────────────────────────── */
+    #about { background: var(--bg-dark); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--text-2); font-size: 1rem; line-height: 1.85;
+      margin-bottom: 20px;
+    }
+    .about-text p strong { color: var(--text-1); font-weight: 600; }
+    .skill-chips {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-top: 32px;
+    }
+    .chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 0.82rem; font-weight: 500; color: var(--text-2);
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .chip:hover { border-color: var(--green); color: var(--green); }
+    .about-stats {
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .stat-card:hover { border-color: rgba(118,185,0,0.4); transform: translateY(-4px); }
+    .stat-num {
+      font-size: 2.4rem; font-weight: 800; letter-spacing: -0.03em;
+      color: var(--green); line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--text-2); font-weight: 400; }
+
+    /* ── PROJECTS ────────────────────────────────────── */
+    #projects { background: var(--bg-mid); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex; flex-direction: column; gap: 16px;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--green), var(--green-g));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .project-card:hover { border-color: rgba(118,185,0,0.35); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-icon {
+      width: 48px; height: 48px;
+      background: rgba(118,185,0,0.1);
+      border: 1px solid rgba(118,185,0,0.25);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .tag {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em;
+      padding: 4px 10px; border-radius: 6px;
+      background: rgba(118,185,0,0.1);
+      color: var(--green);
+      border: 1px solid rgba(118,185,0,0.2);
+    }
+    .tag.gray {
+      background: rgba(255,255,255,0.05);
+      color: var(--text-2);
+      border-color: var(--border);
+    }
+    .project-card h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; }
+    .project-card p { font-size: 0.88rem; color: var(--text-2); line-height: 1.7; }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; font-weight: 600; color: var(--green);
+      text-decoration: none;
+      transition: gap var(--transition);
+    }
+    .project-link:hover { gap: 10px; }
+    .placeholder-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      padding: 4px 10px; border-radius: 6px;
+      border: 1px dashed var(--text-3);
+    }
+
+    /* ── PAPERS ──────────────────────────────────────── */
+    #papers { background: var(--bg-dark); }
+    .papers-list { display: flex; flex-direction: column; gap: 20px; }
+    .paper-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      display: flex; gap: 24px; align-items: flex-start;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .paper-row:hover { border-color: rgba(118,185,0,0.35); transform: translateX(6px); }
+    .paper-num {
+      font-size: 1.8rem; font-weight: 800; color: rgba(118,185,0,0.2);
+      letter-spacing: -0.04em; line-height: 1; min-width: 32px;
+      padding-top: 4px;
+    }
+    .paper-body { flex: 1; }
+    .paper-body h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+    .paper-body p { font-size: 0.85rem; color: var(--text-2); margin-bottom: 12px; }
+    .paper-meta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .meta-chip {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+      padding: 4px 10px; border-radius: 6px;
+      background: rgba(255,255,255,0.05); color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+
+    /* ── EXPERIENCE ──────────────────────────────────── */
+    #experience { background: var(--bg-mid); }
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--green), transparent);
+    }
+    .tl-item {
+      position: relative; margin-bottom: 48px;
+    }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-dot {
+      position: absolute; left: -40px; top: 6px;
+      width: 16px; height: 16px;
+      background: var(--green);
+      border-radius: 50%;
+      border: 3px solid var(--bg-mid);
+      box-shadow: 0 0 0 2px var(--green);
+    }
+    .tl-date {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--green);
+      margin-bottom: 8px;
+    }
+    .tl-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .tl-card:hover { border-color: rgba(118,185,0,0.35); transform: translateX(6px); }
+    .tl-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .tl-card .org { font-size: 0.88rem; color: var(--green); font-weight: 500; margin-bottom: 10px; }
+    .tl-card p { font-size: 0.85rem; color: var(--text-2); line-height: 1.7; }
+
+    /* ── CONTACT / FOOTER ────────────────────────────── */
+    #contact {
+      background: var(--bg-dark);
+      text-align: center;
+      padding: 100px 24px 60px;
+    }
+    .contact-inner { max-width: 640px; margin: 0 auto; }
+    .contact-inner .section-label { justify-content: center; display: flex; }
+    .contact-inner p {
+      color: var(--text-2); font-size: 1rem; margin-bottom: 40px;
+      line-height: 1.75;
+    }
+    .social-row {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 12px 22px;
+      text-decoration: none; color: var(--text-2);
+      font-size: 0.85rem; font-weight: 500;
+      transition: border-color var(--transition), color var(--transition), transform var(--transition);
+    }
+    .social-btn:hover { border-color: var(--green); color: var(--green); transform: translateY(-3px); }
+    .social-btn svg { width: 18px; height: 18px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-size: 0.78rem; color: var(--text-3);
+    }
+
+    /* ── ANIMATIONS ──────────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1; transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#hero">Norman<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#papers">Papers</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-tag">MS Electrical Engineering · SJSU</div>
+    <h1>Norman Wang</h1>
+    <p class="name-sub">ChengHsun Wang</p>
+    <p class="hero-desc">
+      Semiconductor process integration, wafer fabrication &amp; AI-assisted HDL design —
+      bridging architectural specifications to hardware reality.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">
+        View Projects
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/chenghsun-wang-99b225386/" target="_blank" class="btn-ghost">
+        LinkedIn
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      Scroll
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <p class="section-label reveal">About Me</p>
+      <h2 class="section-title reveal">Hardware-first. <span>Data-driven.</span></h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            Currently pursuing a <strong>Master of Science in Electrical Engineering</strong> at San José State University
+            with dual-degree credentials from <strong>SJSU and Feng Chia University</strong>, expected graduation <strong>May 2027</strong>.
+          </p>
+          <p>
+            I specialize in <strong>semiconductor process integration</strong>, wafer fabrication, and
+            <strong>AI-assisted HDL design</strong> — translating architectural specifications into hardware
+            implementations grounded in measurable metrics rather than rhetorical claims.
+          </p>
+          <p>
+            My work sits at the intersection of silicon and software: leveraging
+            <strong>Verilog</strong>, <strong>MATLAB</strong>, and <strong>Python</strong> to ensure
+            that every design decision is justified by data.
+          </p>
+          <div class="skill-chips">
+            <span class="chip">Verilog / SystemVerilog</span>
+            <span class="chip">MATLAB</span>
+            <span class="chip">Python</span>
+            <span class="chip">Semiconductor Process</span>
+            <span class="chip">Wafer Fabrication</span>
+            <span class="chip">AI-Assisted HDL</span>
+            <span class="chip">VLSI Design</span>
+            <span class="chip">Signal Processing</span>
+          </div>
+        </div>
+        <div class="about-stats reveal">
+          <div class="stat-card">
+            <div class="stat-num">2027</div>
+            <div class="stat-label">Expected Graduation · SJSU MS EE</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">2×</div>
+            <div class="stat-label">Dual Degree — SJSU &amp; Feng Chia University</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">3+</div>
+            <div class="stat-label">Core technical languages &amp; tools in active use</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-inner">
+      <p class="section-label reveal">Work</p>
+      <h2 class="section-title reveal">Featured <span>Projects</span></h2>
+      <div class="projects-grid">
+
+        <!-- Placeholder 1 -->
+        <div class="project-card reveal">
+          <div class="project-icon">⚡</div>
+          <span class="placeholder-badge">Coming Soon</span>
+          <h3>Project Title</h3>
+          <p>A short description of this project will go here — what problem it solved, your approach, and the outcome or impact.</p>
+          <div class="project-tags">
+            <span class="tag">Verilog</span>
+            <span class="tag gray">FPGA</span>
+          </div>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+
+        <!-- Placeholder 2 -->
+        <div class="project-card reveal">
+          <div class="project-icon">🔬</div>
+          <span class="placeholder-badge">Coming Soon</span>
+          <h3>Project Title</h3>
+          <p>A short description of this project will go here — what problem it solved, your approach, and the outcome or impact.</p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag gray">Semiconductor</span>
+          </div>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+
+        <!-- Placeholder 3 -->
+        <div class="project-card reveal">
+          <div class="project-icon">🤖</div>
+          <span class="placeholder-badge">Coming Soon</span>
+          <h3>Project Title</h3>
+          <p>A short description of this project will go here — what problem it solved, your approach, and the outcome or impact.</p>
+          <div class="project-tags">
+            <span class="tag">MATLAB</span>
+            <span class="tag gray">AI / ML</span>
+          </div>
+          <a href="#" class="project-link">View Project →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PAPERS -->
+  <section id="papers">
+    <div class="section-inner">
+      <p class="section-label reveal">Research</p>
+      <h2 class="section-title reveal">Papers &amp; <span>Publications</span></h2>
+      <div class="papers-list">
+
+        <div class="paper-row reveal">
+          <div class="paper-num">01</div>
+          <div class="paper-body">
+            <span class="placeholder-badge">Coming Soon</span>
+            <h3 style="margin-top:12px">Paper Title — Add Your Publication Here</h3>
+            <p>Authors · Venue / Journal name</p>
+            <div class="paper-meta">
+              <span class="meta-chip">Conference / Journal</span>
+              <span class="meta-chip">Year</span>
+              <span class="meta-chip">Topic Area</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-row reveal">
+          <div class="paper-num">02</div>
+          <div class="paper-body">
+            <span class="placeholder-badge">Coming Soon</span>
+            <h3 style="margin-top:12px">Paper Title — Add Your Publication Here</h3>
+            <p>Authors · Venue / Journal name</p>
+            <div class="paper-meta">
+              <span class="meta-chip">Conference / Journal</span>
+              <span class="meta-chip">Year</span>
+              <span class="meta-chip">Topic Area</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-inner">
+      <p class="section-label reveal">Background</p>
+      <h2 class="section-title reveal">Education &amp; <span>Experience</span></h2>
+      <div class="timeline">
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-date">2025 — 2027 (Expected)</div>
+          <div class="tl-card">
+            <h3>Master of Science, Electrical Engineering</h3>
+            <div class="org">San José State University</div>
+            <p>Dual-degree program in collaboration with Feng Chia University. Focus areas: semiconductor process integration, wafer fabrication, AI-assisted HDL design.</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Coming Soon</div>
+          <div class="tl-card">
+            <h3>Your Undergraduate Degree / Job Title</h3>
+            <div class="org">Institution or Company Name</div>
+            <p>Add your work experience, internships, or undergraduate education here. Dates, role description, and key achievements.</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Coming Soon</div>
+          <div class="tl-card">
+            <h3>Your Earlier Experience</h3>
+            <div class="org">Institution or Company Name</div>
+            <p>Add another role or educational milestone here.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <p class="section-label reveal">Get In Touch</p>
+      <h2 class="section-title reveal" style="margin-bottom:16px">Let's <span>Connect</span></h2>
+      <p class="reveal">
+        Open to research collaborations, internship opportunities, and conversations about
+        semiconductor engineering or AI hardware design. Reach out anytime.
+      </p>
+      <div class="social-row reveal">
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/chenghsun-wang-99b225386/" target="_blank" class="social-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <!-- Email -->
+        <a href="mailto:chenghsun.wang@sjsu.edu" class="social-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          chenghsun.wang@sjsu.edu
+        </a>
+        <!-- GitHub placeholder -->
+        <a href="#" class="social-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Norman Wang (ChengHsun Wang) · MS EE, San José State University</p>
+  </footer>
+
+  <!-- SCROLL REVEAL SCRIPT -->
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
